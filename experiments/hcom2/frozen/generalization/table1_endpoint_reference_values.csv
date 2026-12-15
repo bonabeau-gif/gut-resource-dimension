@@ -1,0 +1,10 @@
+endpoint,passage,metric,provenance,full_matrix_value,monoculture_null_value,published_full_matrix_value,published_null_value,reproduces_published,source
+p1_log10_rmse,1.0,log10_rmse,FIT-CONTAMINATED,1.3597680896497706,1.9786058771687585,1.3597680896497706,1.9786058771687585,True,upstream baseline_metrics.csv
+p2_log10_rmse,2.0,log10_rmse,FIT-CONTAMINATED,1.4477354282597283,3.0877612269949073,1.4477354282597283,3.0877612269949077,True,upstream baseline_metrics.csv
+p3_log10_rmse,3.0,log10_rmse,DEVELOPMENT,1.696928102678867,3.415646089260942,1.696928102678867,3.415646089260942,True,upstream baseline_metrics.csv
+p4_log10_rmse,4.0,log10_rmse,HELD-OUT TRANSFER,1.9495875688908118,3.461852555829421,,,,computed in this package (no published value exists)
+p5_log10_rmse,5.0,log10_rmse,HELD-OUT TRANSFER,2.2285602386734022,3.6224685041231433,,,,computed in this package (no published value exists)
+p6_log10_rmse,6.0,log10_rmse,HELD-OUT TRANSFER,2.437504329694163,3.7051475257627215,,,,computed in this package (no published value exists)
+p3_pearson,3.0,pearson,DEVELOPMENT,0.7729526406542129,0.35172503138875905,0.7729526406542129,0.351725031388759,True,upstream baseline_metrics.csv
+p5_pearson,5.0,pearson,HELD-OUT TRANSFER,0.6874795549343629,0.29390064540154076,,,,computed in this package (no published value exists)
+growth_log10_rmse,,growth_log10_rmse,DEVELOPMENT,0.947292576630322,,,,,computed in this package (no published value exists)

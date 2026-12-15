@@ -1,0 +1,291 @@
+{
+  "ridge": {
+    "constant|0.25|0": 0.3,
+    "constant|0.25|5": 1.0,
+    "constant|0.25|8": 1.0,
+    "constant|0.25|12": 1.0,
+    "constant|0.25|20": 1.0,
+    "constant|0.25|30": 1.0,
+    "constant|0.5|0": 0.3,
+    "constant|0.5|5": 1.0,
+    "constant|0.5|8": 1.0,
+    "constant|0.5|12": 1.0,
+    "constant|0.5|20": 1.0,
+    "constant|0.5|30": 1.0,
+    "constant|1.0|0": 0.3,
+    "constant|1.0|5": 1.0,
+    "constant|1.0|8": 1.0,
+    "constant|1.0|12": 1.0,
+    "constant|1.0|20": 1.0,
+    "constant|1.0|30": 1.0,
+    "constant|2.0|0": 0.3,
+    "constant|2.0|5": 1.0,
+    "constant|2.0|8": 1.0,
+    "constant|2.0|12": 1.0,
+    "constant|2.0|20": 1.0,
+    "constant|2.0|30": 1.0,
+    "degree|0.25|0": 0.3,
+    "degree|0.25|5": 1.0,
+    "degree|0.25|8": 1.0,
+    "degree|0.25|12": 1.0,
+    "degree|0.25|20": 1.0,
+    "degree|0.25|30": 1.0,
+    "degree|0.5|0": 0.3,
+    "degree|0.5|5": 1.0,
+    "degree|0.5|8": 1.0,
+    "degree|0.5|12": 1.0,
+    "degree|0.5|20": 1.0,
+    "degree|0.5|30": 1.0,
+    "degree|1.0|0": 0.3,
+    "degree|1.0|5": 1.0,
+    "degree|1.0|8": 1.0,
+    "degree|1.0|12": 1.0,
+    "degree|1.0|20": 1.0,
+    "degree|1.0|30": 1.0,
+    "degree|2.0|0": 0.3,
+    "degree|2.0|5": 1.0,
+    "degree|2.0|8": 1.0,
+    "degree|2.0|12": 1.0,
+    "degree|2.0|20": 1.0,
+    "degree|2.0|30": 1.0,
+    "traffic|0.25|0": 0.3,
+    "traffic|0.25|5": 1.0,
+    "traffic|0.25|8": 1.0,
+    "traffic|0.25|12": 1.0,
+    "traffic|0.25|20": 1.0,
+    "traffic|0.25|30": 1.0,
+    "traffic|0.5|0": 0.3,
+    "traffic|0.5|5": 1.0,
+    "traffic|0.5|8": 1.0,
+    "traffic|0.5|12": 1.0,
+    "traffic|0.5|20": 1.0,
+    "traffic|0.5|30": 1.0,
+    "traffic|1.0|0": 0.3,
+    "traffic|1.0|5": 1.0,
+    "traffic|1.0|8": 1.0,
+    "traffic|1.0|12": 1.0,
+    "traffic|1.0|20": 1.0,
+    "traffic|1.0|30": 1.0,
+    "traffic|2.0|0": 0.3,
+    "traffic|2.0|5": 1.0,
+    "traffic|2.0|8": 1.0,
+    "traffic|2.0|12": 1.0,
+    "traffic|2.0|20": 1.0,
+    "traffic|2.0|30": 1.0,
+    "traffic_permuted|0.25|0": 0.3,
+    "traffic_permuted|0.25|5": 1.0,
+    "traffic_permuted|0.25|8": 1.0,
+    "traffic_permuted|0.25|12": 1.0,
+    "traffic_permuted|0.25|20": 1.0,
+    "traffic_permuted|0.25|30": 1.0,
+    "traffic_permuted|0.5|0": 0.3,
+    "traffic_permuted|0.5|5": 1.0,
+    "traffic_permuted|0.5|8": 1.0,
+    "traffic_permuted|0.5|12": 1.0,
+    "traffic_permuted|0.5|20": 1.0,
+    "traffic_permuted|0.5|30": 1.0,
+    "traffic_permuted|1.0|0": 0.3,
+    "traffic_permuted|1.0|5": 1.0,
+    "traffic_permuted|1.0|8": 1.0,
+    "traffic_permuted|1.0|12": 1.0,
+    "traffic_permuted|1.0|20": 1.0,
+    "traffic_permuted|1.0|30": 1.0,
+    "traffic_permuted|2.0|0": 0.3,
+    "traffic_permuted|2.0|5": 1.0,
+    "traffic_permuted|2.0|8": 1.0,
+    "traffic_permuted|2.0|12": 1.0,
+    "traffic_permuted|2.0|20": 1.0,
+    "traffic_permuted|2.0|30": 0.3,
+    "unweighted|0.0|0": 0.3,
+    "unweighted|0.0|5": 1.0,
+    "unweighted|0.0|8": 1.0,
+    "unweighted|0.0|12": 1.0,
+    "unweighted|0.0|20": 1.0,
+    "unweighted|0.0|30": 1.0
+  },
+  "alpha": [
+    {
+      "arm": "constant",
+      "k": 0,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "constant",
+      "k": 5,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "constant",
+      "k": 8,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "constant",
+      "k": 12,
+      "alpha": 1.0,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "constant",
+      "k": 20,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "constant",
+      "k": 30,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "degree",
+      "k": 0,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "degree",
+      "k": 5,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "degree",
+      "k": 8,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "degree",
+      "k": 12,
+      "alpha": 1.0,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "degree",
+      "k": 20,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "degree",
+      "k": 30,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic",
+      "k": 0,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic",
+      "k": 5,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic",
+      "k": 8,
+      "alpha": 1.0,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic",
+      "k": 12,
+      "alpha": 1.0,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic",
+      "k": 20,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic",
+      "k": 30,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic_permuted",
+      "k": 0,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic_permuted",
+      "k": 5,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic_permuted",
+      "k": 8,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic_permuted",
+      "k": 12,
+      "alpha": 1.0,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic_permuted",
+      "k": 20,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "traffic_permuted",
+      "k": 30,
+      "alpha": 0.5,
+      "rule": "min development FP traffic burden within 0.01 nats of the arm best"
+    },
+    {
+      "arm": "unweighted",
+      "k": 0,
+      "alpha": 0.0,
+      "rule": "unweighted reference"
+    },
+    {
+      "arm": "unweighted",
+      "k": 5,
+      "alpha": 0.0,
+      "rule": "unweighted reference"
+    },
+    {
+      "arm": "unweighted",
+      "k": 8,
+      "alpha": 0.0,
+      "rule": "unweighted reference"
+    },
+    {
+      "arm": "unweighted",
+      "k": 12,
+      "alpha": 0.0,
+      "rule": "unweighted reference"
+    },
+    {
+      "arm": "unweighted",
+      "k": 20,
+      "alpha": 0.0,
+      "rule": "unweighted reference"
+    },
+    {
+      "arm": "unweighted",
+      "k": 30,
+      "alpha": 0.0,
+      "rule": "unweighted reference"
+    }
+  ],
+  "rule_ridge": "lowest mean development unweighted Bernoulli NLL per cell",
+  "rule_alpha": "lowest development traffic-weighted FP burden within 0.01 nats of the arm best",
+  "ecological_outcomes_used": "none"
+}

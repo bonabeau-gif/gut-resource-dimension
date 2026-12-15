@@ -1,0 +1,89 @@
+# Frozen configuration for the hCom2* hierarchical support + conditional strength experiment.
+# Every value here was fixed before any passage-three outcome of a hierarchical model was inspected.
+experiment: hcom2_hierarchical_support_strength
+frozen_on: "2026-10-23"
+
+upstream:
+  simulator_package: ecological_simulator      # authoritative serial-dilution model
+  adapter_package: simulation_bridge # authoritative refit/score bridge, reused read-only
+  protocol: archived_code                               # the primary baseline protocol of the source
+  consumption_matrix: results/consumption_63x98.csv
+  production_matrix: results/production_inputs_63x98.csv
+  abundances: results/hcom2_abundances_model_ready.csv
+
+matrix:
+  strains: 63
+  resources: 98
+  cells: 6174
+  zero_definition: "C > 0 exactly; the deposited matrix stores measured zeros as exact 0.0"
+  missing_policy: "no cell is missing; a nonfinite entry would be kept missing, never recoded to zero"
+
+support_model:
+  form: "eta = mu + row_bias[i] + col_bias[a] + x[i,:] @ y[a,:]"
+  objective: "sum of binary cross entropy over TRAIN cells + ridge penalties (exactly the specification form)"
+  objective_note: "implemented exactly as the specification sum form; per-entry NLL is reported separately for comparability across splits"
+  k_grid: [0, 1, 2, 3, 5, 8, 12, 20, 30]
+  k_grid_extension: [40, 50, 60]          # only if results warrant; recorded as an extension
+  lambda_grid: [0.1, 0.3, 1.0, 3.0, 10.0] # applied to lambda_x and lambda_y jointly, on the sum objective
+  lambda_bias: 0.01
+  screening_inits: 10
+  shortlist_inits: 20
+  optimizer: "scipy L-BFGS-B with analytic gradient"
+  max_iterations: 5000
+  max_function_evaluations: 20000
+  ftol: 1.0e-12
+  gtol: 1.0e-8
+  init: "mu=logit(train positive rate), biases=0, latent factors ~ N(0, 0.1^2) from numpy default_rng(seed)"
+  scoring_clip: 1.0e-12
+
+strength_model:
+  form: "M[i,a] = sigmoid(row_strength_bias[i] + col_strength_bias[a] + u[i,:] @ v[a,:])"
+  link_justification: "deposited C lies in (0,1): min positive 1.5575e-05, max 0.999895; a sigmoid link matches this scale"
+  objective: "mean squared error against clipped C over TRAIN cells with C > 0, plus 1e-6 * sum of squared parameters"
+  parity_with_source: "identical to simulation_bridge/scripts/support_model.py when the fit mask is the full observed support"
+  k_grid: [0, 3, 5, 6, 10, 12, 20]
+  regularization: 1.0e-06
+  clip_epsilon: 1.0e-06
+  optimizer: "scipy L-BFGS-B with analytic gradient"
+  max_iterations: 5000
+  max_function_evaluations: 20000
+  ftol: 1.0e-12
+  gtol: 1.0e-8
+
+splits:
+  holdout_fraction: 0.2
+  stratify: "0/1 class membership, used only to build the holdout and the evaluation subsets"
+  development_split_seeds: [1000, 1001, 1002]   # hyperparameter selection ONLY
+  test_split_seeds: [1, 2, 3, 4, 5]             # reported held-out performance
+  strain_holdout_seed: 2000
+  resource_holdout_seed: 2001
+  few_shot_observed_fraction: 0.5               # fraction of a held-out row/column revealed to estimate its embedding
+
+generation_policies:
+  - density_calibrated     # top-N probabilities, N from the training density
+  - threshold_0.5          # prespecified P >= 0.5
+  - bernoulli_sample       # independent draws from P
+bernoulli_draws: 20
+bernoulli_seed_base: 777000
+soft_support_control: true  # P * M analysed separately, never counted as support recovery
+
+functional_rule:
+  min_retained_improvement: 0.95
+  max_pearson_drop: 0.03
+  require_numerical_convergence: true
+  scale: "base-10 log abundance, passage three, all 63 strains, archived_code monoculture null"
+
+ablations:
+  nmf_reference: "frozen 20-seed-per-rank ordinary NMF runs of the upstream packages; verified, not refitted here"
+  oracle_support_reference: "frozen support-preserving latent strength runs; verified, not refitted here"
+  shortlist_support_k: [0, 3, 8, 12, 20, 30]  # bias-only, smaller, plateau onset, larger, larger, held-out minimum
+  shortlist_strength_k: [0, 6, 12]
+  shortlist_optimizer_seeds: 20
+  null_replicates: 20
+  perturbation_fractions: [0.01, 0.02, 0.05, 0.1, 0.2]
+  perturbation_replicates: 20
+  perturbation_seed_base: 555000
+
+reporting:
+  figures: [figure1_support_model, figure2_recovered_support, figure3_functional, figure4_reliability_compression, figure5_error_anatomy]
+  no_titles_inside_figures: true

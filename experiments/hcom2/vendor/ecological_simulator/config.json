@@ -1,0 +1,23 @@
+{
+  "f": 0.9,
+  "dilution_factor": 15000,
+  "abundance_floor": 1e-8,
+  "fitting_passages": [1, 2],
+  "prediction_passages": [1, 2, 3],
+  "fit_iterations": 100,
+  "forward_iterations": 100,
+  "ranks": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 50, 60],
+  "nmf_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  "nmf_loss": "frobenius",
+  "nmf_primary_selection": "minimum_reconstruction_error",
+  "sufficiency_retained_improvement": 0.95,
+  "sufficiency_pearson_drop": 0.03,
+  "sufficiency_sensitivities": [0.9, 0.99],
+  "baseline_min_pearson": 0.70,
+  "baseline_published_pearson": 0.77,
+  "baseline_pearson_tolerance": 0.10,
+  "baseline_max_log10_rmse": 2.2,
+  "control_ranks": [3, 5, 10, 20],
+  "structural_null_replicates": 100,
+  "scope_note": "A2-A4 are forbidden until A0 and A1 pass; f and clustering were selected using P3 in the original publication, so this is a frozen published benchmark."
+}

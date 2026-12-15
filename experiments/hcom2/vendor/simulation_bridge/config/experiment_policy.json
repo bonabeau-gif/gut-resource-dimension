@@ -1,0 +1,105 @@
+{
+  "experiment": "hcom2_support_vs_spectral_tail",
+  "ordinary_nmf_missing_ranks": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "support_preserving_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    15,
+    20,
+    30,
+    40,
+    50,
+    60
+  ],
+  "factorization_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "support_model_regularization": 1e-06,
+  "support_model_clip_epsilon": 1e-06,
+  "weak_edge_removal_fractions": [
+    0,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "energy_retention_targets": [
+    0.9,
+    0.95,
+    0.975,
+    0.99,
+    0.995,
+    0.999,
+    0.9995,
+    0.9999,
+    1.0
+  ],
+  "random_removal_replicates": 50,
+  "random_seed": 20261005,
+  "functional_sufficiency": {
+    "min_retained_improvement": 0.95,
+    "max_pearson_drop": 0.03
+  },
+  "decision_rules": {
+    "support_topology_dominates": {
+      "max_k_support": 10
+    },
+    "weak_edges_high_leverage": {
+      "energy_retained": 0.99,
+      "min_improvement_loss": 0.2,
+      "weak_10pct_random_percentile": 0.9
+    },
+    "fine_grained_magnitudes_required": {
+      "min_k_support_exclusive": 20
+    },
+    "internal_standard_sensitivity_dominant": {
+      "relative_dpr_change": 0.3
+    }
+  }
+}

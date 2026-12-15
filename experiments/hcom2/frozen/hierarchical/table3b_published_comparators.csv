@@ -1,0 +1,41 @@
+method,ks,km,policy,rank,runs,pass_fraction,mean_G,mean_pearson_drop,mean_p3_rmse,total_parameters,parameter_note
+ordinary_nmf,,,dense_nmf,1,20,0.0,0.26656491163769197,0.3614030548754735,2.957496181037579,161,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,2,20,0.0,-0.18961610705620213,0.6737069417594916,3.7415427030041086,322,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,3,20,0.0,-0.12013908775037785,0.6953244631728127,3.6221313002690785,483,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,4,20,0.0,-0.10372486892200346,0.6505634916610672,3.5939198871330573,644,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,5,20,0.0,-0.138019989460351,0.6596187732880529,3.652863527654315,805,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,6,20,0.0,0.104335920903798,0.495243954599884,3.2363220653569797,966,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,8,20,0.0,0.19933953136480914,0.436075521204247,3.073037651267403,1288,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,10,20,0.0,0.31336071767011997,0.42916482636594233,2.8770673875130397,1610,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,12,20,0.0,0.31790618361000633,0.3908722544157396,2.8692550134447603,1932,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,15,20,0.0,0.4091257067960699,0.30782930193243574,2.712474378217432,2415,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,20,20,0.0,0.4730304253028013,0.26466389067386975,2.6026401890924484,3220,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,30,20,0.0,0.5990971144879703,0.2375566269770067,2.385967102881047,4830,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,40,20,0.0,0.8340951584080354,0.11602263904434437,1.982071737984026,6440,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,50,20,0.25,0.9235429275513605,0.05201013096499574,1.8283362482977523,8050,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,51,20,0.4,0.9573104138260382,0.03326178228764724,1.7702994622758006,8211,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,52,20,0.5,0.9595797138328589,0.03317542234581911,1.7663991755371267,8372,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,53,20,0.3,0.948752457330243,0.03784583375868728,1.7850081760335101,8533,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,54,20,0.4,0.9533648046461428,0.032926485896661445,1.7770808517413106,8694,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,55,20,0.5,0.9766601641342104,0.021076042328200355,1.7370426983852725,8855,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,56,20,0.8,1.0028250834855594,0.010493121522964461,1.69207258087864,9016,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,57,20,0.75,1.0043719705705034,0.00954477366687302,1.6894139182225352,9177,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,58,20,0.9,1.0016547732316492,0.006524308425402128,1.6940840141619173,9338,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,59,20,0.95,1.013264309096351,0.00435360397838698,1.6741304960553847,9499,W and H entries; no support mask is encoded because NMF is dense
+ordinary_nmf,,,dense_nmf,60,20,1.0,1.0338531202449184,-0.005077549508977429,1.6387441360119996,9660,W and H entries; no support mask is encoded because NMF is dense
+oracle_support_latent_strength,,0.0,oracle_mask,0,20,0.0,0.473326728498945,0.2130177217543173,2.6021309274597546,161,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,1.0,oracle_mask,1,20,0.0,0.3880430840449664,0.2574830659256673,2.7487094611440783,322,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,2.0,oracle_mask,2,20,0.0,0.689190257951278,0.1379960754044347,2.2311223967429403,483,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,3.0,oracle_mask,3,20,0.1,0.8089405868671014,0.08271048423877206,2.025305352536196,644,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,4.0,oracle_mask,4,20,0.2,0.8650041944480293,0.06170447704285979,1.928947821794175,805,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,5.0,oracle_mask,5,20,0.3,0.9295804136130684,0.029830849961581873,1.8179595124097563,966,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,6.0,oracle_mask,6,20,0.6,0.9561244673399386,0.015346429289465554,1.7723377698325842,1127,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,8.0,oracle_mask,8,20,0.8,0.9686917242233137,0.00657254795242807,1.7507381993851296,1449,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,10.0,oracle_mask,10,20,0.75,0.9680840684056999,0.006320027224599621,1.7517825883685139,1771,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,12.0,oracle_mask,12,20,1.0,0.9959121513717321,-0.0018415732279516805,1.703953961642696,2093,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,15.0,oracle_mask,15,20,1.0,1.00832838962852,-0.003756095975735771,1.6826139496250658,2576,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,20.0,oracle_mask,20,20,1.0,1.0058695360664272,-0.00010046285629610999,1.6868400254686062,3381,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,30.0,oracle_mask,30,20,1.0,1.0074892227063608,-0.0017839379144247804,1.6840562409079254,4991,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,40.0,oracle_mask,40,20,1.0,1.0063690471134632,-0.0014326652594251299,1.685981506847569,6601,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,50.0,oracle_mask,50,20,1.0,1.0063700477132802,-0.00143321778114396,1.6859797870986664,8211,latent strength coefficients only; the 6174 mask bits are supplied free
+oracle_support_latent_strength,,60.0,oracle_mask,60,20,1.0,1.0063660406813717,-0.001431124481936575,1.6859866740564802,9821,latent strength coefficients only; the 6174 mask bits are supplied free

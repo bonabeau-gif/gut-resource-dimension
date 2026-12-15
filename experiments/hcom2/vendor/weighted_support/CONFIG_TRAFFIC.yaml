@@ -1,0 +1,110 @@
+# Frozen configuration for the traffic-aware support follow-up.
+# Every value was fixed before any NEW passage-three outcome was computed.
+experiment: hcom2_traffic_weighted_support_followup
+upstream_package: logistic_support
+simulator_package: ecological_simulator
+adapter_package: simulation_bridge
+
+matrix:
+  strains: 63
+  resources: 98
+  cells: 6174
+  positive_cells: 2129
+  zero_definition: "C > 0 exactly"
+  missing_policy: "no cell is missing; a nonfinite entry would stay missing"
+
+traffic_proxy:
+  statistics: "observed_degree, observed_traffic, coverage, traffic_hat, degree_hat, all from TRAINING cells only"
+  transform: "t[a] = clip(log1p(x_hat[a]) / mean_a(log1p(x_hat[a])), 0, 4)"
+  clip_max: 4.0
+  coverage_epsilon: 1.0e-12
+  fallback: "if mean_a(log1p(x_hat)) <= 0 or is nonfinite, t is a flat vector of ones, making the objective identical to the unweighted one"
+  recomputed_per_split: true
+  interpretation: "coverage-adjusted measured-consumption sum; a proxy for exposure to competition, NOT physical metabolic flux"
+  forbidden_inputs: "passage-three abundances, fitted resource concentrations, simulator losses or per-edge ecological leverage"
+
+support_model:
+  form: "eta = mu + row_bias[i] + col_bias[a] + X[i,:] @ Y[a,:]"
+  objective: "sum over TRAIN cells of w_norm[i,a] * BCE(S, sigmoid(eta)) + ridge on factors and biases"
+  weight: "w = 1 if S == 1 else 1 + alpha * t[a]; normalised so the mean TRAINING weight is exactly 1"
+  alpha_grid: [0, 0.25, 0.5, 1, 2]
+  arms: [unweighted, constant, degree, traffic, traffic_permuted]
+  k_grid: [0, 5, 8, 12, 20, 30]
+  ridge_grid: [0.3, 1.0, 3.0]
+  lambda_bias: 0.01
+  screening_inits: 10
+  ecology_seeds_tier_a: 20
+  ecology_seeds_tier_b_per_split: 5
+  optimizer: "scipy L-BFGS-B with analytic gradient"
+  max_iterations: 5000
+  max_function_evaluations: 20000
+  ftol: 1.0e-12
+  gtol: 1.0e-8
+  init: "mu = logit(train positive rate), biases 0, factors ~ N(0, 0.1^2) from default_rng(seed)"
+  permutations_screen: 1
+  permutations_shortlist: 20
+  permutation_seed: 31337
+
+strength_model:
+  variants: [original, regularized]
+  original_regularization: 1.0e-06
+  ridge_grid: [1.0e-06, 1.0e-04, 1.0e-03, 1.0e-02]
+  inner_folds: 3
+  inner_seed: 4242
+  selection: "mean RMSE on inner held-out TRAINING positive cells; never outer test cells, never any ecological outcome"
+  k_grid: [0, 6, 12]
+
+splits:
+  holdout_fraction: 0.2
+  development_split_seeds: [1000, 1001, 1002]
+  test_split_seeds: [1, 2, 3, 4, 5]
+  source: "identical frozen splits as logistic_support/src/validation_splits.py"
+
+policies:
+  prespecified: [threshold_0.5, density_calibrated, bernoulli_sample]
+  development_selected: [dev_threshold_unweighted, dev_threshold_traffic, dev_adaptive_traffic]
+  policy_alpha:
+    dev_threshold_unweighted: 0.0
+    dev_threshold_traffic: 1.0
+    dev_adaptive_traffic: 1.0
+  threshold_grid: "numpy.linspace(0.02, 0.98, 97)"
+  adaptive_form: "logit(threshold[a]) = g0 + g1 * t[a]; two fitted parameters, counted"
+  bernoulli_draws: 10
+  bernoulli_seed_base: 818000
+  calibration: "Platt scaling (2 parameters) fitted on development or inner-training cells only; raw and calibrated metrics both reported"
+
+functional_rule:
+  min_retained_improvement: 0.95
+  max_pearson_drop: 0.03
+  require_numerical_convergence: true
+  scale: "base-10 log abundance, passage three, all 63 strains, archived_code monoculture null"
+  failure_treatment: "a failed or nonconvergent run stays in the denominator and counts as not sufficient"
+
+ecology_grid:
+  k_support: [8, 12, 20, 30]
+  k_strength: [0, 6, 12]
+  arm_strength_combinations:
+    - [unweighted, original]
+    - [constant, original]
+    - [degree, original]
+    - [traffic, original]
+    - [unweighted, regularized]
+    - [traffic, regularized]
+
+compute_budget:
+  measured_unit_costs_seconds:
+    support_fit_k0: 0.056
+    support_fit_k8: 0.184
+    support_fit_k20: 0.335
+    support_fit_k30: 0.481
+    strength_fit_k12: 1.031
+    ecology_simulate: 0.320
+  workers: 8
+  blas_threads_per_worker: 1
+  planned_minutes: {stage1_screen: 9, stage2_ecology: 41, stage3_placement: 3, stage4_leverage: 1}
+  documented_fallback: >
+    If the full factorial exceeds the budget, drop in this order and record the
+    reduction before inspecting any outcome: (1) Bernoulli draws from 10 to 5;
+    (2) the constant and degree arms in Tier A only, keeping them in Tier B;
+    (3) kS = 30 from the ecological grid, keeping it in the matrix screen.
+    Tier B deterministic runs at kS = 8, 12 and 20 are never dropped.
